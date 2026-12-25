@@ -1,0 +1,21 @@
+Options -Indexes
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set X-XSS-Protection "0"
+</IfModule>
+
+<FilesMatch "^(composer\.(json|lock)|README\.md|\.gitignore)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(src|vendor|tests|storage)/ - [F,L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+  RedirectMatch 403 ^/(src|vendor|tests|storage)/
+</IfModule>
